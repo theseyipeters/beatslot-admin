@@ -1,5 +1,15 @@
 import { clearAuthSession, getAdminEmail } from "@/hooks/auth";
-import { AppShell, Burger, Button, Group, NavLink, ScrollArea, Text } from "@mantine/core";
+import {
+  AppShell,
+  Burger,
+  Button,
+  Group,
+  NavLink,
+  ScrollArea,
+  Text,
+  useComputedColorScheme,
+  useMantineColorScheme,
+} from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import Head from "next/head";
 import { useRouter } from "next/router";
@@ -21,6 +31,8 @@ const DashboardLayout = ({ children, title = "Overview" }: DashboardLayoutProps)
   const router = useRouter();
   const [opened, { toggle }] = useDisclosure();
   const adminEmail = getAdminEmail();
+  const { setColorScheme } = useMantineColorScheme();
+  const computedColorScheme = useComputedColorScheme("light");
 
   const onLogout = () => {
     clearAuthSession();
@@ -37,25 +49,38 @@ const DashboardLayout = ({ children, title = "Overview" }: DashboardLayoutProps)
         navbar={{ width: 270, breakpoint: "sm", collapsed: { mobile: !opened } }}
         padding="md"
         styles={{
-          main: { background: "#090909", color: "#F6F6F6", minHeight: "100vh" },
-          header: { background: "#090909", borderColor: "#202020" },
-          navbar: { background: "#0f0f0f", borderColor: "#202020" },
+          main: { background: "var(--bs-bg)", color: "var(--bs-text)", minHeight: "100vh" },
+          header: { background: "var(--bs-bg)", borderColor: "var(--bs-border)" },
+          navbar: { background: "var(--bs-nav)", borderColor: "var(--bs-border)" },
         }}
       >
         <AppShell.Header>
           <Group h="100%" px="md" justify="space-between">
             <Group>
-              <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" color="#F6F6F6" />
+              <Burger
+                opened={opened}
+                onClick={toggle}
+                hiddenFrom="sm"
+                size="sm"
+                color="var(--bs-text)"
+              />
               <Text fw={700} fz="lg" style={{ fontFamily: "Aeonik, sans-serif" }}>
                 Beatslot Admin
               </Text>
             </Group>
             <Group gap="sm">
               {adminEmail ? (
-                <Text c="#d0d0d0" fz="sm">
+                <Text c="dimmed" fz="sm">
                   {adminEmail}
                 </Text>
               ) : null}
+              <Button
+                variant="default"
+                radius="md"
+                onClick={() => setColorScheme(computedColorScheme === "dark" ? "light" : "dark")}
+              >
+                {computedColorScheme === "dark" ? "Light mode" : "Dark mode"}
+              </Button>
               <Button variant="filled" color="brand" radius="md" onClick={onLogout}>
                 Logout
               </Button>
@@ -77,7 +102,7 @@ const DashboardLayout = ({ children, title = "Overview" }: DashboardLayoutProps)
                     borderRadius: 8,
                     background: router.pathname === item.href ? "rgba(186,0,0,0.18)" : "transparent",
                   },
-                  label: { color: "#F6F6F6", fontWeight: 600 },
+                  label: { color: "var(--bs-text)", fontWeight: 600 },
                 }}
               />
             ))}

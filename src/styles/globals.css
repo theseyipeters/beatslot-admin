@@ -43,9 +43,27 @@
 
 :root {
   --bs-red: #ba0000;
-  --bs-black: #090909;
-  --bs-white: #f6f6f6;
-  --bs-border: #222;
+  --bs-bg: #f3f3f3;
+  --bs-text: #111111;
+  --bs-muted: #5d5d5d;
+  --bs-border: #d8d8d8;
+  --bs-surface: #ffffff;
+  --bs-surface-alt: #fafafa;
+  --bs-nav: #fcfcfc;
+  --bs-danger: #d62f2f;
+  --bs-success: #1c9d64;
+}
+
+[data-mantine-color-scheme="dark"] {
+  --bs-bg: #090909;
+  --bs-text: #f6f6f6;
+  --bs-muted: #c3c3c3;
+  --bs-border: #222222;
+  --bs-surface: #111111;
+  --bs-surface-alt: #151515;
+  --bs-nav: #0f0f0f;
+  --bs-danger: #ff6b6b;
+  --bs-success: #15cc7a;
 }
 
 * {
@@ -61,8 +79,8 @@ body,
 body {
   margin: 0;
   overscroll-behavior: none;
-  background: var(--bs-black);
-  color: var(--bs-white);
+  background: var(--bs-bg);
+  color: var(--bs-text);
 }
 
 a,

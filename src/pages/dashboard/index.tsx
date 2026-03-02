@@ -38,7 +38,7 @@ const DashboardPage = () => {
           <Text fz="1.8rem" fw={800} style={{ fontFamily: "Aeonik, sans-serif" }}>
             Platform Overview
           </Text>
-          <Text c="#b8b8b8">Track performance, user activity, and financial health in real time.</Text>
+          <Text c="dimmed">Track performance, user activity, and financial health in real time.</Text>
         </div>
         <Badge color="brand" variant="filled" size="lg">
           Last updated: live
@@ -46,7 +46,7 @@ const DashboardPage = () => {
       </Group>
 
       {error ? (
-        <Text c="#ff6b6b" mb="md">
+        <Text c="red" mb="md">
           {error}
         </Text>
       ) : null}
@@ -87,11 +87,11 @@ const DashboardPage = () => {
 
         <Grid.Col span={{ base: 12, lg: 4 }}>
           <PageSection title="Service Health" subtitle="Current uptime and queue processing status.">
-            <Text size="sm" c="#c9c9c9">
+            <Text size="sm" c="dimmed">
               API Uptime
             </Text>
             <Progress value={data?.serviceHealth.apiUptime || 0} color="teal" mt={8} mb={14} />
-            <Text size="sm" c="#c9c9c9">
+            <Text size="sm" c="dimmed">
               Queue Throughput
             </Text>
             <Progress
@@ -100,7 +100,7 @@ const DashboardPage = () => {
               mt={8}
               mb={14}
             />
-            <Text size="sm" c="#c9c9c9">
+            <Text size="sm" c="dimmed">
               Payment Processor
             </Text>
             <Progress value={data?.serviceHealth.paymentProcessor || 0} color="green" mt={8} />

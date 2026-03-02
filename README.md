@@ -17,6 +17,7 @@ Admin dashboard for Beatslot with real backend auth and live user metrics.
    - `yarn install`
 4. Start app:
    - `yarn dev`
+   - Admin runs on `http://localhost:4000`
 
 ## Routes
 - `/login` - Admin login (`AuthLayout`)

@@ -14,15 +14,15 @@ const PageSection = ({ title, subtitle, children }: PageSectionProps) => {
       radius="md"
       p="lg"
       style={{
-        background: "#111111",
-        borderColor: "#252525",
+        background: "var(--bs-surface)",
+        borderColor: "var(--bs-border)",
       }}
     >
       <Text fz="lg" fw={700} style={{ fontFamily: "Aeonik, sans-serif" }}>
         {title}
       </Text>
       {subtitle ? (
-        <Text fz="sm" c="#b9b9b9" mt={4} mb={16}>
+        <Text fz="sm" c="dimmed" mt={4} mb={16}>
           {subtitle}
         </Text>
       ) : null}

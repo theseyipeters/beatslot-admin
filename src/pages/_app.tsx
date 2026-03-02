@@ -7,8 +7,8 @@ import { theme } from "@/theme";
 export default function App({ Component, pageProps }: AppProps) {
   return (
     <>
-      <ColorSchemeScript defaultColorScheme="dark" />
-      <MantineProvider theme={theme} defaultColorScheme="dark">
+      <ColorSchemeScript defaultColorScheme="auto" />
+      <MantineProvider theme={theme} defaultColorScheme="auto">
         <Component {...pageProps} />
       </MantineProvider>
     </>

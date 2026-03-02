@@ -41,13 +41,13 @@ const UsersPage = () => {
           <Text fz="1.8rem" fw={800} style={{ fontFamily: "Aeonik, sans-serif" }}>
             User Management
           </Text>
-          <Text c="#b8b8b8">View and track user signups, locations, and account status.</Text>
+          <Text c="dimmed">View and track user signups, locations, and account status.</Text>
         </div>
       </Group>
 
       <PageSection title="All Users" subtitle="Search by user ID, name, or email.">
         {error ? (
-          <Text c="#ff6b6b" mb="md">
+          <Text c="red" mb="md">
             {error}
           </Text>
         ) : null}

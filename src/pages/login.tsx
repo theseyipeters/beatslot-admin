@@ -42,14 +42,21 @@ const LoginPage = () => {
 
   return (
     <AuthLayout title="Login">
-      <Paper withBorder radius="md" p="xl" w="100%" maw={440} style={{ background: "#111111", borderColor: "#242424" }}>
+      <Paper
+        withBorder
+        radius="md"
+        p="xl"
+        w="100%"
+        maw={440}
+        style={{ background: "var(--bs-surface)", borderColor: "var(--bs-border)" }}
+      >
         <form onSubmit={onSubmit}>
           <Stack>
             <div>
               <Text size="xl" fw={700} style={{ fontFamily: "Aeonik, sans-serif" }}>
                 Sign in
               </Text>
-              <Text size="sm" c="#b7b7b7" mt={4}>
+              <Text size="sm" c="dimmed" mt={4}>
                 Use your admin credentials to continue.
               </Text>
             </div>
@@ -79,7 +86,7 @@ const LoginPage = () => {
               Login
             </Button>
 
-            <Text size="xs" c="#9b9b9b">
+            <Text size="xs" c="dimmed">
               Use ADMIN_EMAIL and ADMIN_PASSWORD from your backend env configuration.
             </Text>
           </Stack>
