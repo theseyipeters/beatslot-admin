@@ -35,13 +35,15 @@ const DashboardPage = () => {
     <DashboardLayout title="Overview">
       <Group justify="space-between" mb="lg">
         <div>
-          <Text fz="1.8rem" fw={800} style={{ fontFamily: "Aeonik, sans-serif" }}>
+          <Text fz="2rem" fw={900} style={{ fontFamily: "Aeonik, sans-serif", lineHeight: 1.08 }}>
             Platform Overview
           </Text>
-          <Text c="dimmed">Track performance, user activity, and financial health in real time.</Text>
+          <Text c="dimmed" mt={4}>
+            Real-time snapshot of user acquisition and service performance.
+          </Text>
         </div>
-        <Badge color="brand" variant="filled" size="lg">
-          Last updated: live
+        <Badge color="brand" variant="filled" size="lg" radius="sm">
+          Live Data
         </Badge>
       </Group>
 
@@ -59,8 +61,12 @@ const DashboardPage = () => {
 
       <Grid>
         <Grid.Col span={{ base: 12, lg: 8 }}>
-          <PageSection title="Recent Users" subtitle="Newly joined users and current access state.">
-            <Table withTableBorder withColumnBorders highlightOnHover horizontalSpacing="md" verticalSpacing="sm">
+          <PageSection
+            title="Recent Users"
+            subtitle="Recently captured signups and their current status."
+            rightSlot={<Badge variant="light">{(data?.recentUsers || []).length} entries</Badge>}
+          >
+            <Table withTableBorder highlightOnHover verticalSpacing="sm" horizontalSpacing="md">
               <Table.Thead>
                 <Table.Tr>
                   <Table.Th>Name</Table.Th>
@@ -72,11 +78,13 @@ const DashboardPage = () => {
               <Table.Tbody>
                 {(data?.recentUsers || []).map((row) => (
                   <Table.Tr key={row.email}>
-                    <Table.Td>{row.name}</Table.Td>
+                    <Table.Td fw={700}>{row.name}</Table.Td>
                     <Table.Td>{row.email}</Table.Td>
                     <Table.Td>{row.plan}</Table.Td>
                     <Table.Td>
-                      <Badge color={row.status === "Active" ? "green" : "orange"}>{row.status}</Badge>
+                      <Badge color={row.status === "Active" ? "green" : "orange"} variant="light">
+                        {row.status}
+                      </Badge>
                     </Table.Td>
                   </Table.Tr>
                 ))}
@@ -86,12 +94,12 @@ const DashboardPage = () => {
         </Grid.Col>
 
         <Grid.Col span={{ base: 12, lg: 4 }}>
-          <PageSection title="Service Health" subtitle="Current uptime and queue processing status.">
-            <Text size="sm" c="dimmed">
+          <PageSection title="Service Health" subtitle="Core infra and processing readiness.">
+            <Text size="sm" c="dimmed" fw={700}>
               API Uptime
             </Text>
-            <Progress value={data?.serviceHealth.apiUptime || 0} color="teal" mt={8} mb={14} />
-            <Text size="sm" c="dimmed">
+            <Progress value={data?.serviceHealth.apiUptime || 0} color="teal" mt={8} mb={14} radius="xl" size="lg" />
+            <Text size="sm" c="dimmed" fw={700}>
               Queue Throughput
             </Text>
             <Progress
@@ -99,11 +107,13 @@ const DashboardPage = () => {
               color="brand"
               mt={8}
               mb={14}
+              radius="xl"
+              size="lg"
             />
-            <Text size="sm" c="dimmed">
+            <Text size="sm" c="dimmed" fw={700}>
               Payment Processor
             </Text>
-            <Progress value={data?.serviceHealth.paymentProcessor || 0} color="green" mt={8} />
+            <Progress value={data?.serviceHealth.paymentProcessor || 0} color="green" mt={8} radius="xl" size="lg" />
           </PageSection>
         </Grid.Col>
       </Grid>

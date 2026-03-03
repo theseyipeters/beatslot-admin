@@ -11,21 +11,28 @@ const StatCard = ({ label, value, delta }: StatCardProps) => {
 
   return (
     <Paper
-      p="md"
+      p="lg"
       radius="md"
-      withBorder
-      style={{
-        background: "var(--bs-surface)",
-        borderColor: "var(--bs-border)",
-      }}
+      className="bs-surface"
+      style={{ position: "relative", overflow: "hidden" }}
     >
-      <Text c="dimmed" fz="sm">
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          height: 3,
+          width: "100%",
+          background: "linear-gradient(90deg, rgba(186,0,0,0.95), rgba(186,0,0,0.35))",
+        }}
+      />
+      <Text c="dimmed" fz="sm" fw={700} tt="uppercase" style={{ letterSpacing: "0.06em" }}>
         {label}
       </Text>
-      <Text fz="1.8rem" fw={800} mt={4} style={{ fontFamily: "Aeonik, sans-serif" }}>
+      <Text fz="2rem" fw={800} mt={8} style={{ fontFamily: "Aeonik, sans-serif", lineHeight: 1.1 }}>
         {value}
       </Text>
-      <Text c={positive ? "var(--bs-success)" : "var(--bs-danger)"} fz="sm" mt={8}>
+      <Text c={positive ? "var(--bs-success)" : "var(--bs-danger)"} fz="sm" mt={10} fw={700}>
         {delta} vs last 30 days
       </Text>
     </Paper>
