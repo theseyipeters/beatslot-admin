@@ -1,7 +1,17 @@
 import AuthLayout from "@/layouts/AuthLayout";
 import { isAuthenticated, setAuthSession } from "@/hooks/auth";
 import { adminApi } from "@/lib/api";
-import { Alert, Button, Paper, PasswordInput, Stack, Text, TextInput } from "@mantine/core";
+import {
+  Alert,
+  Badge,
+  Button,
+  Group,
+  Paper,
+  PasswordInput,
+  Stack,
+  Text,
+  TextInput,
+} from "@mantine/core";
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/router";
 
@@ -43,21 +53,32 @@ const LoginPage = () => {
   return (
     <AuthLayout title="Login">
       <Paper
-        withBorder
-        radius="md"
+        radius="lg"
         p="xl"
         w="100%"
-        maw={440}
-        style={{ background: "var(--bs-surface)", borderColor: "var(--bs-border)" }}
+        maw={460}
+        className="bs-surface"
+        style={{ position: "relative", overflow: "hidden" }}
       >
-        <form onSubmit={onSubmit}>
-          <Stack>
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "linear-gradient(160deg, rgba(186,0,0,0.09), transparent 44%)",
+            pointerEvents: "none",
+          }}
+        />
+        <form onSubmit={onSubmit} style={{ position: "relative" }}>
+          <Stack gap="md">
             <div>
-              <Text size="xl" fw={700} style={{ fontFamily: "Aeonik, sans-serif" }}>
-                Sign in
+              <Badge color="brand" variant="light" mb={10}>
+                Secure Sign In
+              </Badge>
+              <Text size="2rem" fw={900} style={{ fontFamily: "Aeonik, sans-serif", lineHeight: 1.05 }}>
+                Welcome back
               </Text>
-              <Text size="sm" c="dimmed" mt={4}>
-                Use your admin credentials to continue.
+              <Text size="sm" c="dimmed" mt={6}>
+                Sign in to access admin insights, user activity, and platform operations.
               </Text>
             </div>
 
@@ -68,11 +89,12 @@ const LoginPage = () => {
             ) : null}
 
             <TextInput
-              label="Email"
+              label="Admin Email"
               placeholder="admin@beatslot.com"
               value={email}
               onChange={(event) => setEmail(event.currentTarget.value)}
               required
+              size="md"
             />
             <PasswordInput
               label="Password"
@@ -80,15 +102,21 @@ const LoginPage = () => {
               value={password}
               onChange={(event) => setPassword(event.currentTarget.value)}
               required
+              size="md"
             />
 
-            <Button type="submit" color="brand" radius="md" fullWidth loading={loading}>
-              Login
+            <Button type="submit" color="brand" radius="md" fullWidth loading={loading} size="md">
+              Login to Dashboard
             </Button>
 
-            <Text size="xs" c="dimmed">
-              Use ADMIN_EMAIL and ADMIN_PASSWORD from your backend env configuration.
-            </Text>
+            <Group justify="space-between" gap="xs">
+              <Text size="xs" c="dimmed">
+                Powered by Beatslot Server API
+              </Text>
+              <Text size="xs" c="dimmed">
+                Env: ADMIN_EMAIL / ADMIN_PASSWORD
+              </Text>
+            </Group>
           </Stack>
         </form>
       </Paper>

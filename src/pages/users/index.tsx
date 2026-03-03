@@ -38,27 +38,37 @@ const UsersPage = () => {
     <DashboardLayout title="Users">
       <Group justify="space-between" mb="lg">
         <div>
-          <Text fz="1.8rem" fw={800} style={{ fontFamily: "Aeonik, sans-serif" }}>
+          <Text fz="2rem" fw={900} style={{ fontFamily: "Aeonik, sans-serif", lineHeight: 1.08 }}>
             User Management
           </Text>
-          <Text c="dimmed">View and track user signups, locations, and account status.</Text>
+          <Text c="dimmed" mt={4}>
+            Search, inspect, and monitor user records captured from your platform.
+          </Text>
         </div>
+        <Badge color="brand" variant="light" size="lg">
+          {users.length} users
+        </Badge>
       </Group>
 
-      <PageSection title="All Users" subtitle="Search by user ID, name, or email.">
+      <PageSection
+        title="All Users"
+        subtitle="Search by user ID, name, email, or location."
+        rightSlot={
+          <TextInput
+            placeholder="Search users..."
+            value={search}
+            onChange={(event) => setSearch(event.currentTarget.value)}
+            maw={280}
+          />
+        }
+      >
         {error ? (
           <Text c="red" mb="md">
             {error}
           </Text>
         ) : null}
 
-        <TextInput
-          placeholder="Search users..."
-          value={search}
-          onChange={(event) => setSearch(event.currentTarget.value)}
-          mb="md"
-        />
-        <Table withTableBorder withColumnBorders highlightOnHover horizontalSpacing="md" verticalSpacing="sm">
+        <Table withTableBorder highlightOnHover horizontalSpacing="md" verticalSpacing="sm" striped>
           <Table.Thead>
             <Table.Tr>
               <Table.Th>User ID</Table.Th>
@@ -71,8 +81,8 @@ const UsersPage = () => {
           <Table.Tbody>
             {users.map((user) => (
               <Table.Tr key={user.id}>
-                <Table.Td>{user.id}</Table.Td>
-                <Table.Td>{user.name}</Table.Td>
+                <Table.Td c="dimmed">{user.id.slice(-8)}</Table.Td>
+                <Table.Td fw={700}>{user.name}</Table.Td>
                 <Table.Td>{user.email}</Table.Td>
                 <Table.Td>{user.location || user.plan}</Table.Td>
                 <Table.Td>
